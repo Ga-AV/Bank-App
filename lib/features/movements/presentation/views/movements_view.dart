@@ -1,30 +1,107 @@
 import 'package:bank_app/features/dashboard/presentation/views/widgets/bottomBar/widget/bottomBar.dart';
 import 'package:bank_app/features/dashboard/presentation/views/widgets/transaction_title_widget.dart';
+import 'package:bank_app/features/movements/data/datasources/transactions_remote_datasource.dart';
+import 'package:bank_app/features/movements/presentation/providers/transactions_provider.dart';
+import 'package:bank_app/features/movements/presentation/state/transactions_state.dart';
 import 'package:bank_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class Movements extends StatefulWidget {
+class Movements extends ConsumerStatefulWidget {
   const Movements({super.key});
 
   @override
-  State<Movements> createState() => _MovementsState();
+  ConsumerState<Movements> createState() => _MovementsState();
 }
 
-class _MovementsState extends State<Movements> {
-  int selectedIndex = 0;
+class _MovementsState extends ConsumerState<Movements> {
+  final ScrollController _scrollController = ScrollController();
+
   final List<String> filters = ["1W", "1M", "3M", "6M", "1Y", "All"];
-  final List<String> spending = [
-    "Q2,000",
-    "Q8,000",
-    "Q24,000",
-    "Q48,000",
-    "Q96,000",
-    "Q100,000",
-  ];
+
+  int selectedIndex = 5;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _scrollController.addListener(_onScroll);
+
+    Future.microtask(() {
+      ref.read(transactionsProvider.notifier).loadInitialTransactions();
+    });
+  }
+
+  void _onScroll() {
+    if (!_scrollController.hasClients) {
+      return;
+    }
+
+    final position = _scrollController.position;
+
+    if (position.pixels >= position.maxScrollExtent - 300) {
+      ref.read(transactionsProvider.notifier).loadMoreTransactions();
+    }
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  String _formatDate(DateTime date) {
+    const months = [
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
+    ];
+
+    return '${date.day} ${months[date.month - 1]} ${date.year}';
+  }
+
+  TransactionPeriod _getPeriod(int index) {
+    switch (index) {
+      case 0:
+        return TransactionPeriod.oneWeek;
+
+      case 1:
+        return TransactionPeriod.oneMonth;
+
+      case 2:
+        return TransactionPeriod.threeMonths;
+
+      case 3:
+        return TransactionPeriod.sixMonths;
+
+      case 4:
+        return TransactionPeriod.oneYear;
+
+      case 5:
+      default:
+        return TransactionPeriod.all;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
+
+    final transactionsState = ref.watch(transactionsProvider);
+
+    final totalSpending = transactionsState is TransactionsLoadedState
+        ? transactionsState.totalSpending
+        : 0.0;
+
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 246, 247, 246),
       bottomNavigationBar: BottomNavBar(page: 3),
@@ -53,10 +130,14 @@ class _MovementsState extends State<Movements> {
                         final isSelected = selectedIndex == index;
 
                         return GestureDetector(
-                          onTap: () {
+                          onTap: () async {
                             setState(() {
                               selectedIndex = index;
                             });
+
+                            await ref
+                                .read(transactionsProvider.notifier)
+                                .changePeriod(_getPeriod(index));
                           },
                           child: Container(
                             padding: const EdgeInsets.symmetric(
@@ -65,7 +146,7 @@ class _MovementsState extends State<Movements> {
                             ),
                             decoration: BoxDecoration(
                               color: isSelected
-                                  ? Color.fromRGBO(174, 183, 132, 1)
+                                  ? const Color.fromRGBO(174, 183, 132, 1)
                                   : Colors.transparent,
                               borderRadius: BorderRadius.circular(10),
                             ),
@@ -83,11 +164,13 @@ class _MovementsState extends State<Movements> {
                       }),
                     ),
                   ),
+
                   const SizedBox(height: 25),
+
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: Color.fromRGBO(174, 183, 132, 1),
+                      color: const Color.fromRGBO(174, 183, 132, 1),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(
@@ -98,15 +181,15 @@ class _MovementsState extends State<Movements> {
                             children: [
                               Text(
                                 loc.total_spendings,
-                                style: TextStyle(
+                                style: const TextStyle(
                                   color: Colors.white70,
                                   fontSize: 13,
                                 ),
                               ),
-                              SizedBox(height: 5),
+                              const SizedBox(height: 5),
                               Text(
-                                spending[selectedIndex],
-                                style: TextStyle(
+                                'Q${totalSpending.toStringAsFixed(2)}',
+                                style: const TextStyle(
                                   fontSize: 26,
                                   fontWeight: FontWeight.bold,
                                   color: Colors.white,
@@ -121,7 +204,7 @@ class _MovementsState extends State<Movements> {
                           children: [
                             Text(
                               loc.from_selection,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 color: Colors.white70,
                                 fontSize: 12,
                               ),
@@ -143,7 +226,7 @@ class _MovementsState extends State<Movements> {
                               ),
                               child: Text(
                                 filters[selectedIndex],
-                                style: TextStyle(
+                                style: const TextStyle(
                                   color: Colors.white,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -154,65 +237,20 @@ class _MovementsState extends State<Movements> {
                       ],
                     ),
                   ),
+
                   const SizedBox(height: 30),
+
                   Text(
                     loc.recent_transactions,
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 15),
-                  Expanded(
-                    child: ListView(
-                      children: const [
-                        TransactionTile(
-                          title: "Supermaket",
-                          date: "20 January 2026",
-                          amount: "- \Q200.00",
-                        ),
-                        SizedBox(height: 12),
-                        TransactionTile(
-                          title: "Wi-fi Bill",
-                          date: "24 January 2026",
-                          amount: "- \Q120.00",
-                        ),
-                        SizedBox(height: 12),
-                        TransactionTile(
-                          title: "Starbucks",
-                          date: "30 January 2026",
-                          amount: "- \Q49.99",
-                        ),
-                        SizedBox(height: 12),
-                        TransactionTile(
-                          title: "Parking",
-                          date: "2 February 2026",
-                          amount: "- \Q40.00",
-                        ),
-                        SizedBox(height: 12),
-                        TransactionTile(
-                          title: "Subway",
-                          date: "5 February 2026",
-                          amount: "- \Q20.00",
-                        ),
-                        SizedBox(height: 12),
-                        TransactionTile(
-                          title: "Supermarket",
-                          date: "8 February 2026",
-                          amount: "- \Q250.00",
-                        ),
-                        SizedBox(height: 12),
-                        TransactionTile(
-                          title: "Go Green",
-                          date: "8 February 2026",
-                          amount: "- \Q35.00",
-                        ),
-                        SizedBox(height: 12),
-                        TransactionTile(
-                          title: "Retaurant",
-                          date: "14 February 2026",
-                          amount: "- \Q130.00",
-                        ),
-                      ],
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
+
+                  const SizedBox(height: 15),
+
+                  Expanded(child: _buildTransactionsList(transactionsState)),
                 ],
               ),
             ),
@@ -221,33 +259,67 @@ class _MovementsState extends State<Movements> {
       ),
     );
   }
-}
 
-class FilterChipWidget extends StatelessWidget {
-  final String text;
-  final bool selected;
+  Widget _buildTransactionsList(TransactionsState state) {
+    if (state is TransactionsLoadingState) {
+      return const Center(child: CircularProgressIndicator());
+    }
 
-  const FilterChipWidget({
-    super.key,
-    required this.text,
-    this.selected = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: selected ? Color.fromRGBO(174, 183, 132, 1) : Colors.transparent,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Text(
-        text,
-        style: TextStyle(
-          color: selected ? Colors.white : Colors.black87,
-          fontWeight: FontWeight.w500,
+    if (state is TransactionsErrorState) {
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.error_outline, size: 40, color: Colors.red),
+            const SizedBox(height: 10),
+            Text(state.message, textAlign: TextAlign.center),
+            const SizedBox(height: 15),
+            ElevatedButton(
+              onPressed: () {
+                ref
+                    .read(transactionsProvider.notifier)
+                    .loadInitialTransactions();
+              },
+              child: const Text('Retry'),
+            ),
+          ],
         ),
-      ),
-    );
+      );
+    }
+
+    if (state is TransactionsLoadedState) {
+      if (state.transactions.isEmpty) {
+        return const Center(child: Text('No transactions found.'));
+      }
+
+      return ListView.separated(
+        controller: _scrollController,
+        itemCount: state.transactions.length + (state.loadingMore ? 1 : 0),
+        separatorBuilder: (_, __) => const SizedBox(height: 12),
+        itemBuilder: (context, index) {
+          if (index >= state.transactions.length) {
+            return const Padding(
+              padding: EdgeInsets.all(16),
+              child: Center(child: CircularProgressIndicator()),
+            );
+          }
+
+          final transaction = state.transactions[index];
+
+          final isIncome = transaction.type == 'income';
+
+          final amount =
+              '${isIncome ? '+' : '-'} Q${transaction.amount.toStringAsFixed(2)}';
+
+          return TransactionTile(
+            title: transaction.title,
+            date: _formatDate(transaction.createdAt),
+            amount: amount,
+          );
+        },
+      );
+    }
+
+    return const SizedBox();
   }
 }

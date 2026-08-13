@@ -1,32 +1,46 @@
-import 'package:dio/dio.dart';
-import '../models/user_model.dart';
+import 'package:bank_app/features/login/data/models/user_model.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 abstract class AuthRemoteDatasource {
-  Future<UserModel> login({
-    required String username,
-    required String password,
-  });
+  Future<UserModel> login({required String email, required String password});
+
+  Future<void> logout();
 }
 
-class AuthRemoteDatasourceImpl
-    implements AuthRemoteDatasource {
-  final Dio dio;
+class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
+  final FirebaseAuth firebaseAuth;
 
-  AuthRemoteDatasourceImpl(this.dio);
+  AuthRemoteDatasourceImpl(this.firebaseAuth);
 
   @override
   Future<UserModel> login({
-    required String username,
+    required String email,
     required String password,
   }) async {
-    final response = await dio.post(
-      '/auth/login',
-      data: {
-        "username": username,
-        "password": password,
-      },
+    final credential = await firebaseAuth.signInWithEmailAndPassword(
+      email: email,
+      password: password,
     );
 
-    return UserModel.fromJson(response.data);
+    final user = credential.user;
+
+    if (user == null) {
+      throw Exception('No se pudo obtener el usuario.');
+    }
+
+    return UserModel(
+      id: user.uid,
+      username: user.email ?? email,
+      email: user.email ?? email,
+      firstName: user.displayName ?? '',
+      lastName: '',
+      image: user.photoURL ?? '',
+      token: await user.getIdToken() ?? '',
+    );
+  }
+
+  @override
+  Future<void> logout() async {
+    await firebaseAuth.signOut();
   }
 }

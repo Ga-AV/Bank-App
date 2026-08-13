@@ -1,4 +1,4 @@
-import 'package:bank_app/features/login/data/repositories/auth_repository.dart';
+import 'package:bank_app/features/login/domain/repositories/auth_repository.dart';
 import 'package:bank_app/features/login/domain/entities/user_entity.dart';
 
 class LoginUseCase {
@@ -7,11 +7,11 @@ class LoginUseCase {
   LoginUseCase(this.repository);
 
   Future<UserEntity> call({
-    required String username,
+    required String email,
     required String password,
   }) {
     return repository.login(
-      username: username,
+      email: email,
       password: password,
     );
   }

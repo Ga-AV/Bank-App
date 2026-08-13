@@ -9,6 +9,7 @@ import 'package:bank_app/features/movements/presentation/views/movements_view.da
 import 'package:bank_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:provider/provider.dart';
 
@@ -276,7 +277,45 @@ class HeaderSection extends ConsumerWidget {
                   fontSize: 14,
                 ),
               ),
-              Icon(Icons.notifications_none, color: Colors.white, size: 30),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  ElevatedButton(
+                    style: ButtonStyle(
+                      backgroundColor: MaterialStateProperty.all(
+                        Colors.transparent,
+                      ),
+                      shadowColor: MaterialStateProperty.all(
+                        Colors.transparent,
+                      ),
+                    ),
+                    onPressed: () async {},
+                    child: Icon(
+                      Icons.notifications_none,
+                      color: Colors.white,
+                      size: 30,
+                    ),
+                  ),
+                  ElevatedButton(
+                    style: ButtonStyle(
+                      backgroundColor: MaterialStateProperty.all(
+                        Colors.transparent,
+                      ),
+                      shadowColor: MaterialStateProperty.all(
+                        Colors.transparent,
+                      ),
+                    ),
+                    onPressed: () async {
+                      await ref.read(authProvider.notifier).logout();
+                      if (context.mounted) {
+                        context.go('/');
+                      }
+                    },
+                    child: Icon(Icons.logout, color: Colors.white, size: 30),
+                  ),
+                ],
+              ),
             ],
           ),
           const SizedBox(height: 5),

@@ -127,9 +127,9 @@ class BodyWidget extends ConsumerWidget {
               TextField(
                 controller: usernameController,
                 decoration: InputDecoration(
-                  hintText: loc.username,
+                  hintText: loc.email,
                   label: Text(
-                    loc.username,
+                    loc.email,
                     style: TextStyle(fontFamily: "OpenSans"),
                   ),
                   border: OutlineInputBorder(
@@ -212,7 +212,7 @@ class BodyWidget extends ConsumerWidget {
                         await ref
                             .read(authProvider.notifier)
                             .login(
-                              username: usernameController.text,
+                              email: usernameController.text.trim(),
                               password: passwordController.text,
                             );
                       },

@@ -1,4 +1,5 @@
 import 'package:bank_app/core/enviroment/env.dart';
+import 'package:bank_app/core/notifications/notification_service.dart';
 import 'package:bank_app/core/router/app_router.dart';
 import 'package:bank_app/core/utils/local_storage.dart';
 import 'package:bank_app/core/utils/locale_notifier.dart';
@@ -8,13 +9,18 @@ import 'package:bank_app/features/dashboard/data/repositories/%20dashboard_repos
 import 'package:bank_app/features/dashboard/domain/usecases/get_products.dart';
 import 'package:bank_app/features/dashboard/presentation/provider/dashboard_provider.dart';
 import 'package:bank_app/l10n/app_localizations.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:provider/provider.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
 void runProject() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
   await Env.initialize();
   await LocalStorage().init();
   final localDataSource = DashboardLocalDataSourceImpl(LocalStorage().prefs);

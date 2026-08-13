@@ -1,5 +1,5 @@
 import 'package:bank_app/features/login/data/datasources/auth_remote_datasource.dart';
-import 'package:bank_app/features/login/data/repositories/auth_repository.dart';
+import 'package:bank_app/features/login/domain/repositories/auth_repository.dart';
 import 'package:bank_app/features/login/domain/entities/user_entity.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
@@ -9,12 +9,17 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<UserEntity> login({
-    required String username,
+    required String email,
     required String password,
   }) async {
     return await datasource.login(
-      username: username,
+      email: email,
       password: password,
     );
+  }
+
+  @override
+  Future<void> logout() async {
+    await datasource.logout();
   }
 }

@@ -11,19 +11,16 @@ part of 'user_model.dart';
 
 // dart format off
 T _$identity<T>(T value) => value;
-
 /// @nodoc
 mixin _$UserModel {
 
- String get id; String get username; String get email; String get firstName; String get lastName; String get image;@JsonKey(name: 'accessToken') String get token;
+ String get id; String get username; String get email; String get firstName; String get lastName; String get image; String get token;
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
 $UserModelCopyWith<UserModel> get copyWith => _$UserModelCopyWithImpl<UserModel>(this as UserModel, _$identity);
 
-  /// Serializes this UserModel to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -31,7 +28,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is UserModel&&(identical(other.id, id) || other.id == id)&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.image, image) || other.image == image)&&(identical(other.token, token) || other.token == token));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode => Object.hash(runtimeType,id,username,email,firstName,lastName,image,token);
 
@@ -48,7 +45,7 @@ abstract mixin class $UserModelCopyWith<$Res>  {
   factory $UserModelCopyWith(UserModel value, $Res Function(UserModel) _then) = _$UserModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String username, String email, String firstName, String lastName, String image,@JsonKey(name: 'accessToken') String token
+ String id, String username, String email, String firstName, String lastName, String image, String token
 });
 
 
@@ -159,7 +156,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String username,  String email,  String firstName,  String lastName,  String image, @JsonKey(name: 'accessToken')  String token)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String username,  String email,  String firstName,  String lastName,  String image,  String token)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserModel() when $default != null:
 return $default(_that.id,_that.username,_that.email,_that.firstName,_that.lastName,_that.image,_that.token);case _:
@@ -180,7 +177,7 @@ return $default(_that.id,_that.username,_that.email,_that.firstName,_that.lastNa
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String username,  String email,  String firstName,  String lastName,  String image, @JsonKey(name: 'accessToken')  String token)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String username,  String email,  String firstName,  String lastName,  String image,  String token)  $default,) {final _that = this;
 switch (_that) {
 case _UserModel():
 return $default(_that.id,_that.username,_that.email,_that.firstName,_that.lastName,_that.image,_that.token);case _:
@@ -200,7 +197,7 @@ return $default(_that.id,_that.username,_that.email,_that.firstName,_that.lastNa
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String username,  String email,  String firstName,  String lastName,  String image, @JsonKey(name: 'accessToken')  String token)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String username,  String email,  String firstName,  String lastName,  String image,  String token)?  $default,) {final _that = this;
 switch (_that) {
 case _UserModel() when $default != null:
 return $default(_that.id,_that.username,_that.email,_that.firstName,_that.lastName,_that.image,_that.token);case _:
@@ -212,11 +209,11 @@ return $default(_that.id,_that.username,_that.email,_that.firstName,_that.lastNa
 }
 
 /// @nodoc
-@JsonSerializable()
+
 
 class _UserModel implements UserModel {
-  const _UserModel({required this.id, required this.username, required this.email, required this.firstName, required this.lastName, required this.image, @JsonKey(name: 'accessToken') required this.token});
-  factory _UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
+  const _UserModel({required this.id, required this.username, required this.email, required this.firstName, required this.lastName, required this.image, required this.token});
+  
 
 @override final  String id;
 @override final  String username;
@@ -224,7 +221,7 @@ class _UserModel implements UserModel {
 @override final  String firstName;
 @override final  String lastName;
 @override final  String image;
-@override@JsonKey(name: 'accessToken') final  String token;
+@override final  String token;
 
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
@@ -232,17 +229,14 @@ class _UserModel implements UserModel {
 @pragma('vm:prefer-inline')
 _$UserModelCopyWith<_UserModel> get copyWith => __$UserModelCopyWithImpl<_UserModel>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$UserModelToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserModel&&(identical(other.id, id) || other.id == id)&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.image, image) || other.image == image)&&(identical(other.token, token) || other.token == token));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode => Object.hash(runtimeType,id,username,email,firstName,lastName,image,token);
 
@@ -259,7 +253,7 @@ abstract mixin class _$UserModelCopyWith<$Res> implements $UserModelCopyWith<$Re
   factory _$UserModelCopyWith(_UserModel value, $Res Function(_UserModel) _then) = __$UserModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String username, String email, String firstName, String lastName, String image,@JsonKey(name: 'accessToken') String token
+ String id, String username, String email, String firstName, String lastName, String image, String token
 });
 
 

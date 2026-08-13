@@ -1,10 +1,25 @@
 import 'package:bank_app/core/assets.dart';
+import 'package:bank_app/core/notifications/presentation/providers/notification_provider.dart';
 import 'package:bank_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class WelcomeView extends StatelessWidget {
+class WelcomeView extends ConsumerStatefulWidget {
   const WelcomeView({super.key});
+
+  @override
+  ConsumerState<WelcomeView> createState() => _WelcomeViewState();
+}
+
+class _WelcomeViewState extends ConsumerState<WelcomeView> {
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() {
+      ref.read(notificationProvider.notifier).initialize();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
