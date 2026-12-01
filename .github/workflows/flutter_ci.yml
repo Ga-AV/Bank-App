@@ -1,0 +1,64 @@
+name: Flutter CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Flutter version
+        run: flutter --version
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Static analysis
+        run: flutter analyze
+
+      - name: Run tests with coverage
+        run: flutter test --coverage
+
+      - name: Enforce minimum coverage (60%)
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          lcov = Path('coverage/lcov.info')
+          if not lcov.exists():
+              raise SystemExit('coverage/lcov.info not found')
+
+          lines_found = 0
+          lines_hit = 0
+          for line in lcov.read_text().splitlines():
+              if line.startswith('LF:'):
+                  lines_found += int(line.split(':', 1)[1])
+              elif line.startswith('LH:'):
+                  lines_hit += int(line.split(':', 1)[1])
+
+          if lines_found == 0:
+              raise SystemExit('No executable lines found in coverage report')
+
+          coverage = (lines_hit / lines_found) * 100
+          print(f'Coverage: {coverage:.2f}% (threshold 60.00%)')
+
+          if coverage < 60:
+              raise SystemExit(f'Coverage below threshold: {coverage:.2f}% < 60.00%')
+          PY
