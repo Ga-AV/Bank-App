@@ -28,7 +28,6 @@ class _SettingsViewState extends State<SettingsView> {
 }
 
 class TopAppBar extends StatelessWidget implements PreferredSizeWidget {
-
   const TopAppBar({super.key});
 
   @override
@@ -45,12 +44,11 @@ class TopAppBar extends StatelessWidget implements PreferredSizeWidget {
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 }
 
-class BodyList extends StatefulWidget{
+class BodyList extends StatefulWidget {
   const BodyList({super.key});
 
   @override
   State<BodyList> createState() => _BodyListState();
-
 }
 
 class _BodyListState extends State<BodyList> {
@@ -59,9 +57,7 @@ class _BodyListState extends State<BodyList> {
     final loc = AppLocalizations.of(context)!;
     return Stack(
       children: [
-        Container(
-          color: ColorEnum.green_1,
-        ),
+        Container(color: ColorEnum.green_1),
         Positioned(
           top: 75,
           left: 0,
@@ -76,16 +72,10 @@ class _BodyListState extends State<BodyList> {
                 topLeft: Radius.circular(75),
                 topRight: Radius.circular(75),
               ),
-              boxShadow: [
-                BoxShadow(
-                  blurRadius: 10,
-                  color: Colors.black26,
-                )
-              ],
+              boxShadow: [BoxShadow(blurRadius: 10, color: Colors.black26)],
             ),
             child: Column(
               children: [
-
                 ListTile(
                   leading: Container(
                     padding: EdgeInsets.all(8),
@@ -104,11 +94,12 @@ class _BodyListState extends State<BodyList> {
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => SettingsNotificaciontView()),
+                      MaterialPageRoute(
+                        builder: (context) => SettingsNotificaciontView(),
+                      ),
                     );
                   },
                 ),
-
 
                 ListTile(
                   leading: Container(
@@ -128,11 +119,12 @@ class _BodyListState extends State<BodyList> {
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => SettingsPasswordView()),
+                      MaterialPageRoute(
+                        builder: (context) => SettingsPasswordView(),
+                      ),
                     );
                   },
                 ),
-
 
                 ListTile(
                   leading: Container(
@@ -152,7 +144,9 @@ class _BodyListState extends State<BodyList> {
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => SettingsBlockAcctView()),
+                      MaterialPageRoute(
+                        builder: (context) => SettingsBlockAcctView(),
+                      ),
                     );
                   },
                 ),
@@ -175,7 +169,9 @@ class _BodyListState extends State<BodyList> {
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => SettingsPreferencesView()),
+                      MaterialPageRoute(
+                        builder: (context) => SettingsPreferencesView(),
+                      ),
                     );
                   },
                 ),

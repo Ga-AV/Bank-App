@@ -132,7 +132,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get important_message => 'Important Message';
 
   @override
-  String get block_account_warning => 'By blocking your account, all outgoing transactions, transfers, and card payments will be paused until you contact support or reactivate your access.';
+  String get block_account_warning =>
+      'By blocking your account, all outgoing transactions, transfers, and card payments will be paused until you contact support or reactivate your access.';
 
   @override
   String get block => 'Block';
@@ -199,4 +200,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get already_have_account => 'Already have an account? ';
+
+  @override
+  String get security_center_title => 'Security Center';
+
+  @override
+  String get security_center_empty => 'No suspicious transactions right now';
+
+  @override
+  String get security_center_amount => 'Amount';
+
+  @override
+  String get security_center_transaction => 'Transaction';
+
+  @override
+  String get security_center_confirm_action => 'It was me';
+
+  @override
+  String get security_center_deny_action => 'It wasn\'t me';
+
+  @override
+  String get security_center_confirmed_message =>
+      'Transaction confirmed successfully';
+
+  @override
+  String security_center_locked_message(Object caseId) {
+    return 'Card locked. Case $caseId was created';
+  }
 }

@@ -8,7 +8,8 @@ class SettingsPreferencesView extends StatefulWidget {
   const SettingsPreferencesView({Key? key}) : super(key: key);
 
   @override
-  State<SettingsPreferencesView> createState() => _SettingsPreferencesViewState();
+  State<SettingsPreferencesView> createState() =>
+      _SettingsPreferencesViewState();
 }
 
 class _SettingsPreferencesViewState extends State<SettingsPreferencesView> {
@@ -46,7 +47,6 @@ class BodyNotification extends StatefulWidget {
 }
 
 class _BodyNotificationState extends State<BodyNotification> {
-
   bool generalNotifications = true;
   bool sound = false;
   bool soundCall = true;
@@ -61,9 +61,7 @@ class _BodyNotificationState extends State<BodyNotification> {
     final loc = AppLocalizations.of(context)!;
     return Stack(
       children: [
-        Container(
-          color: ColorEnum.green_1,
-        ),
+        Container(color: ColorEnum.green_1),
         Positioned(
           top: 75,
           left: 0,
@@ -77,18 +75,12 @@ class _BodyNotificationState extends State<BodyNotification> {
                 topLeft: Radius.circular(75),
                 topRight: Radius.circular(75),
               ),
-              boxShadow: [
-                BoxShadow(
-                  blurRadius: 10,
-                  color: Colors.black26,
-                )
-              ],
+              boxShadow: [BoxShadow(blurRadius: 10, color: Colors.black26)],
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
-              
-              children: [
 
+              children: [
                 SwitchListTile(
                   title: Text(loc.general_notifications),
                   value: generalNotifications,
@@ -118,7 +110,6 @@ class _BodyNotificationState extends State<BodyNotification> {
                 ),
 
                 DropdownButtonLenguage(),
-
               ],
             ),
           ),
@@ -128,7 +119,6 @@ class _BodyNotificationState extends State<BodyNotification> {
   }
 }
 
-
 class DropdownButtonLenguage extends StatefulWidget {
   const DropdownButtonLenguage({super.key});
 
@@ -137,10 +127,7 @@ class DropdownButtonLenguage extends StatefulWidget {
 }
 
 class _DropdownButtonLenguageState extends State<DropdownButtonLenguage> {
-  final Map<String, String> _idiomas = {
-    'es': 'Español',
-    'en': 'English',
-  };
+  final Map<String, String> _idiomas = {'es': 'Español', 'en': 'English'};
 
   String? _opcionSeleccionada;
 
@@ -155,15 +142,12 @@ class _DropdownButtonLenguageState extends State<DropdownButtonLenguage> {
     final loc = AppLocalizations.of(context)!;
     return SizedBox(
       width: double.infinity,
-      
+
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(
-            color: ColorEnum.green_2,
-            width: 1,
-          ),
+          border: Border.all(color: ColorEnum.green_2, width: 1),
         ),
 
         child: DropdownButton<String>(
@@ -172,14 +156,14 @@ class _DropdownButtonLenguageState extends State<DropdownButtonLenguage> {
           hint: Text(loc.select_language),
           icon: const Icon(Icons.arrow_drop_down),
           underline: const SizedBox(),
-          items: _idiomas.entries.map((entry){
+          items: _idiomas.entries.map((entry) {
             return DropdownMenuItem<String>(
               value: entry.key,
               child: Text(entry.value),
             );
           }).toList(),
-          onChanged: (String? nuevoValor){
-            setState((){
+          onChanged: (String? nuevoValor) {
+            setState(() {
               _opcionSeleccionada = nuevoValor;
             });
             if (nuevoValor != null) {

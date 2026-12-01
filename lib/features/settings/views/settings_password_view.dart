@@ -49,7 +49,6 @@ class BodyPassword extends StatefulWidget {
 }
 
 class _BodyPasswordState extends State<BodyPassword> {
-
   bool showCurrent = false;
   bool showNew = false;
   bool showConfirm = false;
@@ -59,9 +58,7 @@ class _BodyPasswordState extends State<BodyPassword> {
     final loc = AppLocalizations.of(context)!;
     return Stack(
       children: [
-        Container(
-          color: ColorEnum.green_1,
-        ),
+        Container(color: ColorEnum.green_1),
         Positioned(
           top: 75,
           left: 0,
@@ -75,24 +72,16 @@ class _BodyPasswordState extends State<BodyPassword> {
                 topLeft: Radius.circular(75),
                 topRight: Radius.circular(75),
               ),
-              boxShadow: [
-                BoxShadow(
-                  blurRadius: 10,
-                  color: Colors.black26,
-                )
-              ],
+              boxShadow: [BoxShadow(blurRadius: 10, color: Colors.black26)],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
                 Padding(
                   padding: EdgeInsets.only(left: 25),
                   child: Text(
                     loc.current_password,
-                    style: TextStyle(
-                      fontSize: 15,
-                    ),
+                    style: TextStyle(fontSize: 15),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -101,14 +90,22 @@ class _BodyPasswordState extends State<BodyPassword> {
                   decoration: InputDecoration(
                     filled: true,
                     fillColor: ColorEnum.green_4,
-                    contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 16,
+                    ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(30),
                       borderSide: BorderSide.none,
                     ),
                     suffixIcon: IconButton(
-                      icon: Icon(showCurrent ? Icons.visibility : Icons.visibility_off),
-                      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+                      icon: Icon(
+                        showCurrent ? Icons.visibility : Icons.visibility_off,
+                      ),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 0,
+                      ),
                       onPressed: () {
                         setState(() {
                           showCurrent = !showCurrent;
@@ -122,12 +119,7 @@ class _BodyPasswordState extends State<BodyPassword> {
 
                 Padding(
                   padding: EdgeInsets.only(left: 25),
-                  child: Text(
-                    loc.new_password,
-                    style: TextStyle(
-                      fontSize: 15,
-                    ),
-                  ),
+                  child: Text(loc.new_password, style: TextStyle(fontSize: 15)),
                 ),
                 const SizedBox(height: 8),
                 TextField(
@@ -135,14 +127,22 @@ class _BodyPasswordState extends State<BodyPassword> {
                   decoration: InputDecoration(
                     filled: true,
                     fillColor: ColorEnum.green_4,
-                    contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 16,
+                    ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(30),
                       borderSide: BorderSide.none,
                     ),
                     suffixIcon: IconButton(
-                      icon: Icon(showNew ? Icons.visibility : Icons.visibility_off),
-                      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+                      icon: Icon(
+                        showNew ? Icons.visibility : Icons.visibility_off,
+                      ),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 0,
+                      ),
                       onPressed: () {
                         setState(() {
                           showNew = !showNew;
@@ -158,9 +158,7 @@ class _BodyPasswordState extends State<BodyPassword> {
                   padding: EdgeInsets.only(left: 25),
                   child: Text(
                     loc.confirm_new_password,
-                    style: TextStyle(
-                      fontSize: 15,
-                    ),
+                    style: TextStyle(fontSize: 15),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -169,14 +167,22 @@ class _BodyPasswordState extends State<BodyPassword> {
                   decoration: InputDecoration(
                     filled: true,
                     fillColor: ColorEnum.green_4,
-                    contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 16,
+                    ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(30),
                       borderSide: BorderSide.none,
                     ),
                     suffixIcon: IconButton(
-                      icon: Icon(showConfirm ? Icons.visibility : Icons.visibility_off),
-                      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+                      icon: Icon(
+                        showConfirm ? Icons.visibility : Icons.visibility_off,
+                      ),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 0,
+                      ),
                       onPressed: () {
                         setState(() {
                           showConfirm = !showConfirm;
@@ -191,16 +197,14 @@ class _BodyPasswordState extends State<BodyPassword> {
                 Center(
                   child: SizedBox(
                     width: 220,
-                    height: 50, 
+                    height: 50,
                     child: ElevatedButton(
-                      onPressed: () {
-                 
-                      },
+                      onPressed: () {},
                       style: ElevatedButton.styleFrom(
                         backgroundColor: ColorEnum.green_2,
-                        foregroundColor: ColorEnum.white_1, 
+                        foregroundColor: ColorEnum.white_1,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(25), 
+                          borderRadius: BorderRadius.circular(25),
                         ),
                       ),
                       child: Text(

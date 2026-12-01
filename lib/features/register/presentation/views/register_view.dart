@@ -185,7 +185,7 @@ class BodyWidget extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute<void>(
-                      builder: (BuildContext context) =>  DashboardView(),
+                      builder: (BuildContext context) => DashboardView(),
                     ),
                   );
                 },

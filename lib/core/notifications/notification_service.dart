@@ -1,5 +1,8 @@
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:bank_app/core/router/app_router.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -13,6 +16,9 @@ class NotificationService {
   static final NotificationService instance = NotificationService._();
 
   final FirebaseMessaging _messaging = FirebaseMessaging.instance;
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+
+  static const String _demoFraudAlertsTopic = 'fraud_alerts_demo';
 
   final FlutterLocalNotificationsPlugin _localNotifications =
       FlutterLocalNotificationsPlugin();
@@ -32,6 +38,8 @@ class NotificationService {
     await _createAndroidChannel();
 
     await _registerToken();
+
+    await _subscribeToFraudTopics();
 
     _listenToTokenRefresh();
 
@@ -116,7 +124,25 @@ class NotificationService {
   void _listenToTokenRefresh() {
     _messaging.onTokenRefresh.listen((token) {
       debugPrint('FCM TOKEN REFRESHED: $token');
+
+      _subscribeToFraudTopics();
     });
+  }
+
+  Future<void> _subscribeToFraudTopics() async {
+    try {
+      await _messaging.subscribeToTopic(_demoFraudAlertsTopic);
+      debugPrint('Subscribed to topic: $_demoFraudAlertsTopic');
+
+      final userId = _auth.currentUser?.uid;
+      if (userId != null && userId.isNotEmpty) {
+        final userTopic = 'fraud_alerts_user_$userId';
+        await _messaging.subscribeToTopic(userTopic);
+        debugPrint('Subscribed to topic: $userTopic');
+      }
+    } catch (error) {
+      debugPrint('Failed subscribing to fraud topics: $error');
+    }
   }
 
   void _listenToForegroundMessages() {
@@ -171,7 +197,7 @@ class NotificationService {
       title: notification.title,
       body: notification.body,
       notificationDetails: notificationDetails,
-      payload: message.data.toString(),
+      payload: jsonEncode(message.data),
     );
   }
 
@@ -191,12 +217,47 @@ class NotificationService {
     debugPrint('Notification tapped.');
 
     debugPrint('Data: ${message.data}');
+
+    final route = _extractRoute(message.data);
+    if (route != null) {
+      appRouter.go(route);
+    }
   }
 
   void _onLocalNotificationTapped(NotificationResponse response) {
     debugPrint('Local notification tapped.');
 
     debugPrint('Payload: ${response.payload}');
+
+    final payload = response.payload;
+    if (payload == null || payload.isEmpty) {
+      return;
+    }
+
+    try {
+      final decoded = jsonDecode(payload) as Map<String, dynamic>;
+      final route = _extractRoute(decoded);
+      if (route != null) {
+        appRouter.go(route);
+      }
+    } catch (error) {
+      debugPrint('Failed to parse local notification payload: $error');
+    }
+  }
+
+  String? _extractRoute(Map<String, dynamic> data) {
+    final explicitRoute = data['route']?.toString();
+    if (explicitRoute == '/security-center' ||
+        explicitRoute == 'security-center') {
+      return '/security-center';
+    }
+
+    final type = data['type']?.toString();
+    if (type == 'fraud_alert') {
+      return '/security-center';
+    }
+
+    return null;
   }
 }
 

@@ -7,7 +7,8 @@ class SettingsNotificaciontView extends StatefulWidget {
   const SettingsNotificaciontView({Key? key}) : super(key: key);
 
   @override
-  State<SettingsNotificaciontView> createState() => _SettingsNotificaciontViewState();
+  State<SettingsNotificaciontView> createState() =>
+      _SettingsNotificaciontViewState();
 }
 
 class _SettingsNotificaciontViewState extends State<SettingsNotificaciontView> {
@@ -45,7 +46,6 @@ class BodyNotification extends StatefulWidget {
 }
 
 class _BodyNotificationState extends State<BodyNotification> {
-
   bool generalNotifications = true;
   bool sound = false;
   bool soundCall = true;
@@ -60,9 +60,7 @@ class _BodyNotificationState extends State<BodyNotification> {
     final loc = AppLocalizations.of(context)!;
     return Stack(
       children: [
-        Container(
-          color: ColorEnum.green_1,
-        ),
+        Container(color: ColorEnum.green_1),
         Positioned(
           top: 75,
           left: 0,
@@ -76,16 +74,10 @@ class _BodyNotificationState extends State<BodyNotification> {
                 topLeft: Radius.circular(75),
                 topRight: Radius.circular(75),
               ),
-              boxShadow: [
-                BoxShadow(
-                  blurRadius: 10,
-                  color: Colors.black26,
-                )
-              ],
+              boxShadow: [BoxShadow(blurRadius: 10, color: Colors.black26)],
             ),
             child: Column(
               children: [
-
                 SwitchListTile(
                   title: Text(loc.general_notifications),
                   value: generalNotifications,
@@ -197,7 +189,6 @@ class _BodyNotificationState extends State<BodyNotification> {
                   inactiveThumbColor: ColorEnum.green_1,
                   inactiveTrackColor: ColorEnum.green_2,
                 ),
-
               ],
             ),
           ),

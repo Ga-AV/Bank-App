@@ -4,7 +4,7 @@ import 'package:bank_app/theme/colors_enum.dart';
 import 'package:bank_app/l10n/app_localizations.dart';
 
 class TransfersView extends StatefulWidget {
-  const TransfersView({ Key? key }) : super(key: key);
+  const TransfersView({Key? key}) : super(key: key);
 
   @override
   _TransfersViewState createState() => _TransfersViewState();
@@ -29,7 +29,10 @@ class TopAppBar extends StatelessWidget implements PreferredSizeWidget {
     final loc = AppLocalizations.of(context)!;
     return AppBar(
       automaticallyImplyLeading: false,
-      title: Text(loc.transfers, style: TextStyle(fontFamily: "OpenSans", fontWeight: FontWeight.w600),),
+      title: Text(
+        loc.transfers,
+        style: TextStyle(fontFamily: "OpenSans", fontWeight: FontWeight.w600),
+      ),
       backgroundColor: ColorEnum.green_1,
     );
   }
@@ -46,11 +49,8 @@ class BodyTransfers extends StatelessWidget {
     final loc = AppLocalizations.of(context)!;
     return Stack(
       children: [
-
         // Fondo verde
-        Container(
-          color: ColorEnum.green_1,
-        ),
+        Container(color: ColorEnum.green_1),
 
         // Panel blanco
         Positioned(
@@ -62,18 +62,12 @@ class BodyTransfers extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             decoration: const BoxDecoration(
               color: Colors.white,
-              boxShadow: [
-                BoxShadow(
-                  blurRadius: 10,
-                  color: Colors.black26,
-                )
-              ],
+              boxShadow: [BoxShadow(blurRadius: 10, color: Colors.black26)],
             ),
             child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-
                   // Cuenta origen
                   Text(
                     loc.source_account,
@@ -84,8 +78,14 @@ class BodyTransfers extends StatelessWidget {
 
                   DropdownButtonFormField<String>(
                     items: const [
-                      DropdownMenuItem(value: "4551 5667 8886 7775", child: Text("4551 5667 8886 7775")),
-                      DropdownMenuItem(value: "4551 5667 8382 1244", child: Text("4551 5667 8382 1244")),
+                      DropdownMenuItem(
+                        value: "4551 5667 8886 7775",
+                        child: Text("4551 5667 8886 7775"),
+                      ),
+                      DropdownMenuItem(
+                        value: "4551 5667 8382 1244",
+                        child: Text("4551 5667 8382 1244"),
+                      ),
                     ],
                     onChanged: (value) {},
                     decoration: InputDecoration(
@@ -118,10 +118,7 @@ class BodyTransfers extends StatelessWidget {
 
                   const SizedBox(height: 5),
 
-                  const Text(
-                    "Q. 121,000",
-                    style: TextStyle(fontSize: 16),
-                  ),
+                  const Text("Q. 121,000", style: TextStyle(fontSize: 16)),
 
                   const SizedBox(height: 15),
 
@@ -139,10 +136,22 @@ class BodyTransfers extends StatelessWidget {
 
                   DropdownButtonFormField<String>(
                     items: const [
-                      DropdownMenuItem(value: "4981 2567 3409 7824", child: Text("Karen Alvarez")),
-                      DropdownMenuItem(value: "2458 7391 6042 9185", child: Text("Marvin Son")),
-                      DropdownMenuItem(value: "5127 8934 2651 4098", child: Text("Selene Espadas")),
-                      DropdownMenuItem(value: "4551 5667 8382 1244", child: Text("Pedro Castillo")),
+                      DropdownMenuItem(
+                        value: "4981 2567 3409 7824",
+                        child: Text("Karen Alvarez"),
+                      ),
+                      DropdownMenuItem(
+                        value: "2458 7391 6042 9185",
+                        child: Text("Marvin Son"),
+                      ),
+                      DropdownMenuItem(
+                        value: "5127 8934 2651 4098",
+                        child: Text("Selene Espadas"),
+                      ),
+                      DropdownMenuItem(
+                        value: "4551 5667 8382 1244",
+                        child: Text("Pedro Castillo"),
+                      ),
                     ],
                     onChanged: (value) {},
                     decoration: InputDecoration(
@@ -184,17 +193,20 @@ class BodyTransfers extends StatelessWidget {
                   const SizedBox(height: 8),
 
                   TextField(
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor: ColorEnum.green_4,
-                    contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(30),
-                      borderSide: BorderSide.none,
+                    keyboardType: TextInputType.number,
+                    decoration: InputDecoration(
+                      filled: true,
+                      fillColor: ColorEnum.green_4,
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 16,
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(30),
+                        borderSide: BorderSide.none,
+                      ),
                     ),
                   ),
-                ),
 
                   const SizedBox(height: 30),
 
@@ -210,11 +222,8 @@ class BodyTransfers extends StatelessWidget {
                             builder: (context) {
                               return AlertDialog(
                                 title: Text(loc.confirm_transfer),
-                                content: Text(
-                                  loc.transfer_from_to,
-                                ),
+                                content: Text(loc.transfer_from_to),
                                 actions: [
-
                                   TextButton(
                                     onPressed: () {
                                       Navigator.pop(context);
@@ -229,7 +238,6 @@ class BodyTransfers extends StatelessWidget {
                                     },
                                     child: Text(loc.transfer),
                                   ),
-
                                 ],
                               );
                             },
@@ -239,13 +247,11 @@ class BodyTransfers extends StatelessWidget {
                       ),
                     ),
                   ),
-
                 ],
               ),
-            )
+            ),
           ),
         ),
-
       ],
     );
   }

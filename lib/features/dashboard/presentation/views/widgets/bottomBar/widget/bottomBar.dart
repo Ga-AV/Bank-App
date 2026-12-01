@@ -1,3 +1,4 @@
+import 'package:bank_app/features/fraud_lock/presentation/views/fraud_lock_security_center_view.dart';
 import 'package:bank_app/features/login/presentation/provider/auth_provider.dart';
 import 'package:bank_app/features/login/presentation/views/welcome_view.dart';
 import 'package:bank_app/features/movements/presentation/views/movements_view.dart';
@@ -56,7 +57,9 @@ class _BottomNavBarState extends ConsumerState<BottomNavBar> {
           case 1:
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => TransfersView()),
+              MaterialPageRoute(
+                builder: (context) => FraudLockSecurityCenterView(),
+              ),
             );
             break;
           case 2:

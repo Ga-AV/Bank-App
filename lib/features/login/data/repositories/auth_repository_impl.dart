@@ -12,10 +12,7 @@ class AuthRepositoryImpl implements AuthRepository {
     required String email,
     required String password,
   }) async {
-    return await datasource.login(
-      email: email,
-      password: password,
-    );
+    return await datasource.login(email: email, password: password);
   }
 
   @override

@@ -21,11 +21,8 @@ class _SettingsBlockAcctViewState extends State<SettingsBlockAcctView> {
       ),
       body: Stack(
         children: [
-
           // Fondo verde
-          Container(
-            color: ColorEnum.green_1,
-          ),
+          Container(color: ColorEnum.green_1),
 
           // Panel blanco
           Positioned(
@@ -41,29 +38,23 @@ class _SettingsBlockAcctViewState extends State<SettingsBlockAcctView> {
                   topLeft: Radius.circular(75),
                   topRight: Radius.circular(75),
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    blurRadius: 10,
-                    color: Colors.black26,
-                  )
-                ],
+                boxShadow: [BoxShadow(blurRadius: 10, color: Colors.black26)],
               ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-
                     Padding(
-                        padding: EdgeInsets.only(left: 1),
-                        child: Text(
-                          loc.important_message,
-                          style: TextStyle(
-                            fontSize: 30,
-                            fontFamily: "OpenSans-Bold"
-                          ),
+                      padding: EdgeInsets.only(left: 1),
+                      child: Text(
+                        loc.important_message,
+                        style: TextStyle(
+                          fontSize: 30,
+                          fontFamily: "OpenSans-Bold",
                         ),
                       ),
+                    ),
 
                     Container(
                       width: double.infinity,
@@ -89,14 +80,22 @@ class _SettingsBlockAcctViewState extends State<SettingsBlockAcctView> {
                       decoration: InputDecoration(
                         filled: true,
                         fillColor: ColorEnum.green_4,
-                        contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                        contentPadding: EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 16,
+                        ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(30),
                           borderSide: BorderSide.none,
                         ),
                         suffixIcon: IconButton(
-                          icon: Icon(showPass ? Icons.visibility : Icons.visibility_off),
-                          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+                          icon: Icon(
+                            showPass ? Icons.visibility : Icons.visibility_off,
+                          ),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 20,
+                            vertical: 0,
+                          ),
                           onPressed: () {
                             setState(() {
                               showPass = !showPass;
@@ -121,7 +120,9 @@ class _SettingsBlockAcctViewState extends State<SettingsBlockAcctView> {
                             backgroundColor: ColorEnum.green_2, // color fondo
                             foregroundColor: ColorEnum.white_1, // color texto
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(25), // botón circular
+                              borderRadius: BorderRadius.circular(
+                                25,
+                              ), // botón circular
                             ),
                           ),
                           child: Text(
@@ -148,7 +149,6 @@ class _SettingsBlockAcctViewState extends State<SettingsBlockAcctView> {
                         child: Text(loc.cancel),
                       ),
                     ),
-
                   ],
                 ),
               ),

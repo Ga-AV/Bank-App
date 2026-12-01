@@ -3,12 +3,10 @@ import 'package:bank_app/features/dashboard/presentation/state/dashboard_state.d
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 
-
 class DashboardNotifier extends StateNotifier<DashboardState> {
   final GetProducts getProducts;
 
-  DashboardNotifier(this.getProducts)
-      : super(const DashboardState());
+  DashboardNotifier(this.getProducts) : super(const DashboardState());
 
   Future<void> loadProducts() async {
     state = state.copyWith(isLoading: true, error: null);
@@ -16,15 +14,9 @@ class DashboardNotifier extends StateNotifier<DashboardState> {
     try {
       final products = await getProducts();
 
-      state = state.copyWith(
-        isLoading: false,
-        products: products,
-      );
+      state = state.copyWith(isLoading: false, products: products);
     } catch (e) {
-      state = state.copyWith(
-        isLoading: false,
-        error: e.toString(),
-      );
+      state = state.copyWith(isLoading: false, error: e.toString());
     }
   }
 }

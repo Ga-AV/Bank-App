@@ -63,5 +63,13 @@
     "from_selection": "De la selección",
     "recent_transactions": "Transacciones Recientes",
     "your_email": "Tu correo",
-    "already_have_account": "¿Ya tienes una cuenta? "
+    "already_have_account": "¿Ya tienes una cuenta? ",
+    "security_center_title": "Centro de Seguridad",
+    "security_center_empty": "No hay transacciones sospechosas por ahora",
+    "security_center_amount": "Monto",
+    "security_center_transaction": "Transacción",
+    "security_center_confirm_action": "Fui yo",
+    "security_center_deny_action": "No fui yo",
+    "security_center_confirmed_message": "Transacción confirmada correctamente",
+    "security_center_locked_message": "Tarjeta bloqueada. Se creó el caso {caseId}"
 }

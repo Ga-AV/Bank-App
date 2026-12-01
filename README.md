@@ -4,79 +4,79 @@ Bank App Flutter project.
 
 Video: https://drive.google.com/drive/folders/1vPBOObZBbYMdupHiMiOThoDqZgmvqABO?usp=sharing
 
-API for login: https://dummyjson.com/auth/login
 
-Credentials for testing:
-username: "emilys",
-password: "emilyspass"
+Credentials for testing:  
+username: "test@example.com"  
+password: "test123"
+
+Final deliverable by Gabriela A.
+__________________________________________________
+
+## New Functionality: Fraud Lock Security Center
+
+This project now includes a **Security Center** feature for suspicious transaction handling.
+
+Main flow:
+1. A suspicious transaction is detected.
+2. An alert is created for the user.
+3. The user can confirm or reject the transaction in the app.
+4. If rejected, the card can be locked immediately and a fraud case is created.
+
+Benefits:
+- Faster response for fraud events
+- Better customer control in-app
+- Better traceability for operations and audit
 
 __________________________________________________
 
+## Technical Decision Document
 
-Technical Decision Document
-1. Architecture Choice: Clean Architecture
+### 1. Architecture Choice: Clean Architecture
 
 The project follows Clean Architecture to separate responsibilities into three layers:
 
-- Domain Layer: Business logic (entities, repositories, use cases)
-- Data Layer: Data sources (API / mock / local storage)
-- Presentation Layer: UI and state management
-Use it for:
+- **Domain Layer**: Business logic (entities, repositories, use cases)
+- **Data Layer**: Data sources (API / Firebase / local)
+- **Presentation Layer**: UI and state management
+
+Why:
 - Improves scalability
 - Makes code testable
 - Separates UI from business logic
 
-2. State Management: Riverpod
+### 2. State Management: Riverpod
 
 Riverpod was chosen as the state management solution.
 
-Use it for:
+Why:
 - No BuildContext dependency
 - Better testability
 - Works well with Clean Architecture
-- Prevents widget rebuild issues
+- Prevents unnecessary widget rebuilds
 
-3. Local Storage: SharedPreferences
+### 3. Local/Remote Data
 
-SharedPreferences is used to store cached data (mocked products)
-Use it for:
-- Simple key-value storage
-- Lightweight solution
+- **SharedPreferences** for simple local cache
+- **Firebase (Firestore/Functions/FCM)** for fraud alert workflow
 
-4. UI State Design
+### 4. UI State Design
 
-Dashboard state is managed using Riverpod StateNotifier.
-States:
-loading
-loaded
-error
-Why?
-Prevents inconsistent UI states
-Centralized state management
+Feature states are managed with Riverpod `StateNotifier`/providers.
 
-5. Trade-offs
+Common states:
+- loading
+- loaded
+- error
+
+Why:
+- Prevents inconsistent UI states
+- Centralized state handling
+
+### 5. Trade-offs
+
 Prioritized:
 - Clean architecture
 - Readability
 - Maintainability
 
-6. Future Improvements
-- Replace mock API with real backend
-- Add secure storage for authentication
-- Add unit and widget tests
 
-_______________________________________________
-
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.

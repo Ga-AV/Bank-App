@@ -63,5 +63,13 @@
     "from_selection": "From selection",
     "recent_transactions": "Recent Transactions",
     "your_email": "Your email",
-    "already_have_account": "Already have an account? "
+    "already_have_account": "Already have an account? ",
+    "security_center_title": "Security Center",
+    "security_center_empty": "No suspicious transactions right now",
+    "security_center_amount": "Amount",
+    "security_center_transaction": "Transaction",
+    "security_center_confirm_action": "It was me",
+    "security_center_deny_action": "It wasn't me",
+    "security_center_confirmed_message": "Transaction confirmed successfully",
+    "security_center_locked_message": "Card locked. Case {caseId} was created"
 }

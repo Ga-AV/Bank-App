@@ -4,14 +4,12 @@ class DioClient {
   final Dio dio;
 
   DioClient()
-      : dio = Dio(
-          BaseOptions(
-            baseUrl: "https://api.example.com",
-            connectTimeout: const Duration(seconds: 5),
-            receiveTimeout: const Duration(seconds: 5),
-            headers: {
-              "Content-Type": "application/json",
-            },
-          ),
-        );
+    : dio = Dio(
+        BaseOptions(
+          baseUrl: "https://api.example.com",
+          connectTimeout: const Duration(seconds: 5),
+          receiveTimeout: const Duration(seconds: 5),
+          headers: {"Content-Type": "application/json"},
+        ),
+      );
 }

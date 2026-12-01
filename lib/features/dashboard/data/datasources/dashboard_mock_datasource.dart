@@ -4,12 +4,9 @@ abstract class DashboardMockDataSource {
   Future<List<ProductModel>> getProducts();
 }
 
-class DashboardMockDataSourceImpl
-    implements DashboardMockDataSource {
-
+class DashboardMockDataSourceImpl implements DashboardMockDataSource {
   @override
   Future<List<ProductModel>> getProducts() async {
-
     await Future.delayed(Duration(seconds: 2));
 
     return [
@@ -26,7 +23,6 @@ class DashboardMockDataSourceImpl
         productName: "Checking",
         balance: 2500,
       ),
-
     ];
   }
 }

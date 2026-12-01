@@ -11,10 +11,7 @@ final getProductsProvider = Provider<GetProducts>((ref) {
 });
 
 final dashboardProvider =
-    StateNotifierProvider<DashboardNotifier, DashboardState>(
-  (ref) {
-    final useCase = ref.watch(getProductsProvider);
-    return DashboardNotifier(useCase);
-  },
-);
-
+    StateNotifierProvider<DashboardNotifier, DashboardState>((ref) {
+      final useCase = ref.watch(getProductsProvider);
+      return DashboardNotifier(useCase);
+    });

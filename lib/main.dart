@@ -8,12 +8,19 @@ import 'package:bank_app/features/dashboard/data/datasources/dashboard_mock_data
 import 'package:bank_app/features/dashboard/data/repositories/%20dashboard_repository_impl.dart';
 import 'package:bank_app/features/dashboard/domain/usecases/get_products.dart';
 import 'package:bank_app/features/dashboard/presentation/provider/dashboard_provider.dart';
+import 'package:bank_app/features/fraud_lock/data/datasources/fraud_lock_local_datasource.dart';
+import 'package:bank_app/features/fraud_lock/data/datasources/fraud_lock_remote_datasource.dart';
+import 'package:bank_app/features/fraud_lock/data/repositories/fraud_lock_repository_impl.dart';
+import 'package:bank_app/features/fraud_lock/domain/usecases/confirm_fraud_alert.dart';
+import 'package:bank_app/features/fraud_lock/domain/usecases/deny_alert_and_lock_card.dart';
+import 'package:bank_app/features/fraud_lock/domain/usecases/get_fraud_alerts.dart';
+import 'package:bank_app/features/fraud_lock/presentation/provider/fraud_lock_provider.dart';
 import 'package:bank_app/l10n/app_localizations.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 
@@ -21,6 +28,7 @@ void runProject() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  await NotificationService.instance.initialize();
   await Env.initialize();
   await LocalStorage().init();
   final localDataSource = DashboardLocalDataSourceImpl(LocalStorage().prefs);
@@ -30,11 +38,30 @@ void runProject() async {
     local: localDataSource,
   );
 
-  final getProducts = GetProducts(repository);
+  final fraudLocalDatasource = FraudLockLocalDatasourceImpl(
+    LocalStorage().prefs,
+  );
+  final fraudRemoteDatasource = FraudLockRemoteDatasourceImpl(
+    FirebaseFirestore.instance,
+  );
+  final fraudRepository = FraudLockRepositoryImpl(
+    remote: fraudRemoteDatasource,
+    local: fraudLocalDatasource,
+  );
+
   runApp(
     ProviderScope(
       overrides: [
         getProductsProvider.overrideWithValue(GetProducts(repository)),
+        getFraudAlertsProvider.overrideWithValue(
+          GetFraudAlerts(fraudRepository),
+        ),
+        confirmFraudAlertProvider.overrideWithValue(
+          ConfirmFraudAlert(fraudRepository),
+        ),
+        denyAlertAndLockCardProvider.overrideWithValue(
+          DenyAlertAndLockCard(fraudRepository),
+        ),
       ],
       child: MyApp(),
     ),
